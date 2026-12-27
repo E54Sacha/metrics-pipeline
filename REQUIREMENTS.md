@@ -83,10 +83,10 @@ Each day ends on something you can demo.
 
 > **Summary:** Set up the database and collect the first two sources, then schedule the job. This comes first because every day without it is a day of history lost. **Result:** real rows in the database, and a job that runs by itself every day.
 
-- [ ] Neon project `metrics`, with a writing user and a read-only user
+- [x] Neon project `metrics`, with a writing user and a read-only user
 - [ ] Me: create the read-only GitHub token (Claude opens the page and gives a private box for it)
-- [ ] Tables: one for the measurements (source, project, metric, day, value; one row per combination), one for the log of each run
-- [ ] GitHub source and barometer source, with tests; the barometer's past days are loaded too
+- [x] Tables: one for the measurements (source, project, metric, day, value; one row per combination), one for the log of each run
+- [x] GitHub source and barometer source, with tests; the barometer's past days are loaded too
 - [ ] Daily schedule on GitHub Actions, and a button to run it by hand
 - **Demo at the end of the day:** I press "Run workflow" twice; the numbers are in the database, once.
 
