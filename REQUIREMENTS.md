@@ -84,10 +84,10 @@ Each day ends on something you can demo.
 > **Summary:** Set up the database and collect the first two sources, then schedule the job. This comes first because every day without it is a day of history lost. **Result:** real rows in the database, and a job that runs by itself every day.
 
 - [x] Neon project `metrics`, with a writing user and a read-only user
-- [ ] Me: create the read-only GitHub token (Claude opens the page and gives a private box for it)
+- [x] Me: create the read-only GitHub token (Claude opens the page and gives a private box for it)
 - [x] Tables: one for the measurements (source, project, metric, day, value; one row per combination), one for the log of each run
 - [x] GitHub source and barometer source, with tests; the barometer's past days are loaded too
-- [ ] Daily schedule on GitHub Actions, and a button to run it by hand
+- [x] Daily schedule on GitHub Actions, and a button to run it by hand
 - **Demo at the end of the day:** I press "Run workflow" twice; the numbers are in the database, once.
 
 ### Day 2: All sources and the dashboard
@@ -118,10 +118,10 @@ Each day ends on something you can demo.
 Every item must be testable by someone else.
 
 - [ ] The scheduled job has succeeded by itself at least 2 days in a row
-- [ ] Running the job twice on the same day leaves the same number of rows
+- [x] Running the job twice on the same day leaves the same number of rows
 - [ ] When one source is unavailable, the others are still saved and the run is marked as failed
 - [ ] A visitor can open the dashboard on a phone, in English and French, and see 5 charts with their sources and the time of the last update
-- [ ] The website's database user can't change the data (a write attempt is refused)
+- [x] The website's database user can't change the data (a write attempt is refused)
 - [ ] At least one number on the portfolio's cards updates without a commit
 - [ ] Tests pass in CI; README with a screenshot and how to run it
 - [ ] The repo is public, with no secret in its history
@@ -134,5 +134,5 @@ Every item must be testable by someone else.
 | The barometer is new (published on 2026-12-22, by one small company) and may stop | My copy of past days stays; the chart shows its last date; look for another open source |
 | A drop in the barometer is a counting change, not the market | Mark the publisher's dated changes on the chart |
 | GitHub turns off schedules in public repos after 60 days without activity | The page shows the last update; turn it back on with one click, before 14 days of visits are lost |
-| The GitHub token expires | Note its end date in the README; the failed run sends an email |
+| The GitHub token expires | It ends on 2027-12-27: note it in the README; the failed run sends an email |
 | Neon's or Vercel's free limits are reached | Only daily totals are stored, and the page is refreshed at most once an hour |
