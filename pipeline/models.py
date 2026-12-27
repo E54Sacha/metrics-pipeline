@@ -11,3 +11,7 @@ class Measurement(BaseModel):
     metric: str
     day: date
     value: float = Field(ge=0, allow_inf_nan=False)
+
+
+class NotPublishedYet(Exception):
+    """The source has nothing to read yet, and that's expected: not a failure."""

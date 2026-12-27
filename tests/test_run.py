@@ -1,6 +1,6 @@
 from datetime import date
 
-from pipeline.models import Measurement
+from pipeline.models import Measurement, NotPublishedYet
 from pipeline.run import run_sources
 
 
@@ -39,6 +39,14 @@ def test_a_source_that_fails_while_saving_saves_nothing(conn):
     bad = stars(1).model_copy(update={"value": -5})  # refused by the database
     assert run_sources(conn, {"github": lambda: [stars(1, date(2026, 12, 26)), bad]}) is False
     assert rows(conn) == []
+
+
+def test_a_source_that_is_not_published_yet_is_not_a_failure(conn):
+    def waiting():
+        raise NotPublishedYet("under review")
+
+    assert run_sources(conn, {"modrinth": waiting, "github": lambda: [stars(1)]}) is True
+    assert conn.execute("SELECT source FROM source_runs").fetchall() == [("github",)]
 
 
 def test_a_source_that_returns_nothing_is_a_failure(conn):

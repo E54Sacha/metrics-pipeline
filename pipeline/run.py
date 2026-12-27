@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import psycopg
 
-from pipeline.models import Measurement
+from pipeline.models import Measurement, NotPublishedYet
 
 log = logging.getLogger("pipeline")
 
@@ -38,6 +38,9 @@ def run_sources(conn: psycopg.Connection, sources: dict[str, Fetch]) -> bool:
                 cursor.executemany(SAVE, [m.model_dump() for m in found])
             result = ("ok", len(found), None)
             log.info("%s: %d rows", name, len(found))
+        except NotPublishedYet as reason:
+            log.info("%s: skipped, %s", name, reason)
+            continue
         except Exception as error:  # a source can break in any way; the others must still run
             all_ok = False
             result = ("failed", 0, f"{type(error).__name__}: {error}"[:500])

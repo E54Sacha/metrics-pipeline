@@ -9,7 +9,7 @@ import httpx
 import psycopg
 
 from pipeline.run import run_sources
-from pipeline.sources import barometer, github
+from pipeline.sources import barometer, github, modrinth, polarity
 
 OWNER = "E54Sacha"
 
@@ -27,6 +27,8 @@ def main() -> int:
         ok = run_sources(conn, {
             "github": lambda: github.fetch(github_client, OWNER, today),
             "barometer": lambda: barometer.fetch(web_client),
+            "polarity": lambda: polarity.fetch(web_client, os.environ["RUNS_TOKEN"], today),
+            "modrinth": lambda: modrinth.fetch(web_client, today),
         })
     return 0 if ok else 1  # a failure turns the GitHub Actions run red, which sends me an email
 

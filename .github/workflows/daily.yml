@@ -27,3 +27,4 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          RUNS_TOKEN: ${{ secrets.RUNS_TOKEN }}
