@@ -106,10 +106,10 @@ sql/
 
 ## What I learned
 
-<!-- TODO: check this is true for you -->
 - **Idempotence:** with a primary key on source, project, metric and day, and `ON CONFLICT DO UPDATE`, running the job twice gives the same result as running it once.
 - **Data can be right and still mislead:** the internship count doubled in three days because the barometer started following about 1,900 more employers. The chart cuts its lines at each change like this instead of showing a boom.
 - **Least privilege:** the job can write but not delete, and the website can only read, so a leaked password does limited damage.
+- **Read the terms first:** I dropped one job API because its terms ask for a commercial licence to publish vacancy counts, and used open data instead.
 
 ## What I'd do differently
 
