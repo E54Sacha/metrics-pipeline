@@ -94,11 +94,11 @@ Each day ends on something you can demo.
 
 > **Summary:** Add the last two sources, make the job robust, and build the public page. **Result:** a dashboard on the live portfolio, which I open on my phone.
 
-- [ ] Polarity and Modrinth sources, with tests
-- [ ] Retries when a site is slow, one failing source doesn't stop the others, failed runs turn red and send an email
-- [ ] SQL views for the charts (weekly totals, change since last week)
-- [ ] Dashboard page in English and French, 5 charts, sources credited, time of the last update
-- [ ] Notes on the internship chart where the barometer changed what it counts
+- [x] Polarity and Modrinth sources, with tests
+- [x] Retries when a site is slow, one failing source doesn't stop the others, failed runs turn red and send an email
+- [x] SQL views for the charts (weekly totals, change since last week)
+- [x] Dashboard page in English and French, 5 charts, sources credited, time of the last update
+- [x] Notes on the internship chart where the barometer changed what it counts
 - [ ] Try it on the real targets: my computer and my phone
 - **Demo at the end of the day:** the dashboard is online with real data.
 
@@ -107,6 +107,7 @@ Each day ends on something you can demo.
 > **Summary:** Fix what real use shows, connect the portfolio's cards to the live numbers, and publish the project. **Result:** the repo is public, with a README, and Project 7 has its card.
 
 - [ ] Fixes and upgrades found by using it for real, added here as I find them
+- [ ] Check thefirstdoor.tech/barometre for new counting changes (Crédit Agricole reopening announced for 5 January) and add them to `marketChanges`
 - [ ] Live numbers on the portfolio's cards
 - [ ] README with a screenshot, the diagram, how to run it and how to add a source
 - [ ] Security check (no secret in the history), make the repo public
@@ -119,7 +120,7 @@ Every item must be testable by someone else.
 
 - [ ] The scheduled job has succeeded by itself at least 2 days in a row
 - [x] Running the job twice on the same day leaves the same number of rows
-- [ ] When one source is unavailable, the others are still saved and the run is marked as failed
+- [x] When one source is unavailable, the others are still saved and the run is marked as failed
 - [ ] A visitor can open the dashboard on a phone, in English and French, and see 5 charts with their sources and the time of the last update
 - [x] The website's database user can't change the data (a write attempt is refused)
 - [ ] At least one number on the portfolio's cards updates without a commit
