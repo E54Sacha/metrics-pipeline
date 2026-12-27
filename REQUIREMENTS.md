@@ -108,8 +108,8 @@ Each day ends on something you can demo.
 
 - [ ] Fixes and upgrades found by using it for real, added here as I find them
 - [ ] Check thefirstdoor.tech/barometre for new counting changes (Crédit Agricole reopening announced for 5 January) and add them to `marketChanges`
-- [ ] Live numbers on the portfolio's cards
-- [ ] README with a screenshot, the diagram, how to run it and how to add a source
+- [x] Live numbers on the portfolio's cards
+- [x] README with a screenshot, the diagram, how to run it and how to add a source
 - [ ] Security check (no secret in the history), make the repo public
 - [ ] Portfolio card (`/add-project-to-portfolio`), interview questions in `docs/INTERVIEW.md`, `/learning-log`
 - **Demo at the end of the day:** a stranger opens the dashboard, then the code.

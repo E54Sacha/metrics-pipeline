@@ -28,11 +28,11 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           RUNS_TOKEN: ${{ secrets.RUNS_TOKEN }}
-      # The dashboard is rebuilt when someone opens it, and that visitor still gets the old copy: be that visitor.
-      - name: Refresh the dashboard
+      # A page is rebuilt when someone opens it, and that visitor still gets the old copy: be that visitor.
+      - name: Refresh the website
         if: always()
         continue-on-error: true
         run: |
-          for lang in en fr; do
-            curl -sSf --retry 2 -o /dev/null "https://portfolio-five-khaki-3lwpzpubw8.vercel.app/$lang/dashboard"
+          for page in en fr en/dashboard fr/dashboard; do
+            curl -sSf --retry 2 -o /dev/null "https://portfolio-five-khaki-3lwpzpubw8.vercel.app/$page"
           done
